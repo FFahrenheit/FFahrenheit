@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iván López Murillo | Software Engineer & Intelligent Systems</title>
+  
+  <meta name="description" content="Portfolio of Iván López Murillo — Erasmus Mundus Master's student in EDISS at Åbo Akademi University, currently researching with TurkuNLP. 5+ years of software engineering experience at IBM and Crunchy Kernel.">
+  <meta name="keywords" content="Ivan Lopez Murillo, Software Engineer, Intelligent Systems, AI, EDISS, Erasmus Mundus, IBM, Crunchy Kernel, Intel, Åbo Akademi, TurkuNLP, Portfolio">
+  <meta name="author" content="Iván López Murillo">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="Iván López Murillo | Software Engineer & Intelligent Systems">
+  <meta property="og:description" content="Erasmus Mundus Scholar at Åbo Akademi University. 5+ years of experience building scalable software, data-intensive systems, and AI integrations.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ffahrenheit.github.io/FFahrenheit/">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Three.js Aurora Borealis Canvas (Full Viewport Height) -->
+  <canvas id="aurora-canvas"></canvas>
+  <div class="ambient-vignette"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Iván López Murillo Home">
+        <span class="brand-dot"></span>
+        <span>ILM</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Personal Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education & Awards</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="aurora-toggle" class="aurora-toggle-btn" title="Toggle Aurora Animation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/></svg>
+          <span>Aurora: On</span>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm">Get in Touch</a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="hero-section">
+    <div class="container">
+      <div class="hero-pill">
+        <span class="live-indicator"></span>
+        <span>Turku, Finland · Master's Student & Software Engineer</span>
+      </div>
+
+      <h1 class="hero-title">Iván López Murillo</h1>
+      <h2 class="hero-subtitle">
+        Focusing on <span class="aurora-gradient-text">AI, Software Engineering & Intelligent Systems</span>
+      </h2>
+
+      <div class="hero-desc-box">
+        <p class="hero-description">
+          Erasmus Mundus Master's student in the <em>EDISS</em> programme at Åbo Akademi University, currently conducting research with the <strong>TurkuNLP</strong> group on Finland's CSC Roihu Supercomputer. 
+          Bringing <strong>5+ years of software engineering experience</strong> across <strong>IBM</strong>, <strong>Crunchy Kernel</strong>, and <strong>Intel Corporation</strong>, building reliable web platforms, concurrent systems, and data-intensive intelligent software solutions.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-primary">
+          <span>View Experience</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#projects" class="btn btn-secondary">
+          <span>Personal Projects</span>
+        </a>
+        <a href="https://www.linkedin.com/in/ivan-lopez-murillo/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/FFahrenheit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-number aurora-gradient-text">5+ Years</div>
+          <div class="stat-label">Software Engineering & Industry Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Ranked 1st</div>
+          <div class="stat-label">Valedictorian B.S. in Computer Engineering (98.93 / 100)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Erasmus Mundus</div>
+          <div class="stat-label">Full Master's Scholarship (EDISS Programme)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3x IBM Awards</div>
+          <div class="stat-label">Tech Awardee & Open Innovation All-Star</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// Background & Focus</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-desc">
+            Bridging software engineering rigor, data-driven applications, and intelligent systems.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card about-text">
+            <p>
+              I am an <strong>Erasmus Mundus Master’s student</strong> in the <em>Engineering of Data-intensive Intelligent Software Systems (EDISS)</em> programme at <strong>Åbo Akademi University</strong> in Turku, Finland.
+            </p>
+            <p>
+              With <strong>5+ years of software engineering experience</strong>, I have contributed across enterprise agile teams at <strong>IBM</strong>, technical decision-making and system design at <strong>Crunchy Kernel</strong>, and platform validation at <strong>Intel Corporation</strong>.
+            </p>
+            <p>
+              Currently, I am conducting research in collaboration with the <strong>TurkuNLP</strong> group, working on tracing and characterizing text reuse and narrative diffusion across multi-million article corpora on Finland's <strong>CSC Roihu Supercomputer</strong> using dense vector embeddings and open-source Large Language Models.
+            </p>
+            <p>
+              I am passionate about building adaptable, data-driven systems, integrating intelligent services, and applying modern software engineering practices to solve complex, data-intensive challenges.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <span class="pillar-icon">🧠</span>
+              <h4>Artificial Intelligence & NLP</h4>
+              <p>Deploying dense vector embeddings, vector search, and open-source LLMs on high-performance supercomputing infrastructure.</p>
+            </div>
+
+            <div class="pillar-item">
+              <span class="pillar-icon">💻</span>
+              <h4>Software Engineering</h4>
+              <p>Designing scalable, reliable web platforms, integrating services, managing transactional data, and applying clean architectural design.</p>
+            </div>
+
+            <div class="pillar-item">
+              <span class="pillar-icon">⚙️</span>
+              <h4>Intelligent Systems</h4>
+              <p>Building data-driven concurrent learning systems, energy analytics platforms, and intelligent embedded solutions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// Professional Journey</span>
+          <h2 class="section-title">Work & Research Experience</h2>
+          <p class="section-desc">
+            5+ years of software engineering experience across agile enterprise environments, technical startup leadership, and hardware development.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <!-- Current Research Experience -->
+          <article class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="role-title">Research in Data-Intensive Intelligent Systems</h3>
+                <span class="organization">TurkuNLP & EDISS · Åbo Akademi University</span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-date">Sep 2026 – Present</span>
+                <span class="timeline-location">Turku, Finland</span>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              Currently conducting academic research in collaboration with the TurkuNLP group on tracing and characterizing text reuse and narrative diffusion across large corpora. Architecting an end-to-end NLP data pipeline on the CSC Roihu Supercomputer, deploying dense vector embeddings and vector databases integrated with open-source LLMs for semantic similarity and text reuse detection at scale.
+            </p>
+            <div class="tag-cloud">
+              <span class="tag">CSC Roihu HPC</span>
+              <span class="tag">Python</span>
+              <span class="tag">Slurm</span>
+              <span class="tag">Vector DBs</span>
+              <span class="tag">Open-Source LLMs</span>
+              <span class="tag">NLP</span>
+            </div>
+          </article>
+
+          <!-- IBM -->
+          <article class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="role-title">Software Developer</h3>
+                <span class="organization">IBM</span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-date">Sep 2023 – Present</span>
+                <span class="timeline-location">Guadalajara, Mexico</span>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              In this role, I work in agile teams building internal web platforms that support corporate programs and serve a large user base. These systems handle large volumes of user and transactional data, requiring scalable, reliable, and well-structured software solutions. Through this role, I have strengthened my foundations in software engineering, data handling, AI integrations and collaborative development, and confirmed my interest in building data-intensive intelligent software systems as it involves developing data-driven applications, integrating services, and optimizing systems.
+            </p>
+            <div class="tag-cloud">
+              <span class="tag">Software Engineering</span>
+              <span class="tag">Web Platforms</span>
+              <span class="tag">Data Handling</span>
+              <span class="tag">AI Integrations</span>
+              <span class="tag">Agile Development</span>
+              <span class="tag">System Optimization</span>
+            </div>
+          </article>
+
+          <!-- Crunchy Kernel -->
+          <article class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="role-title">Senior Software Engineer</h3>
+                <span class="organization">Crunchy Kernel</span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-date">Dec 2023 – Present</span>
+                <span class="timeline-location">Remote / Mexico</span>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              In my role at this startup, I contribute to technical decision-making and system design for software solutions developed for small to medium-sized companies. I have worked in diverse domains, including data analytics for energy generation systems and concurrent learning platforms. This experience has allowed me to design solutions and apply modern technologies across different industry contexts, strengthening my ability to build adaptable, data-driven systems.
+            </p>
+            <div class="tag-cloud">
+              <span class="tag">Technical Decision-Making</span>
+              <span class="tag">System Design</span>
+              <span class="tag">Data Analytics</span>
+              <span class="tag">Concurrent Learning Platforms</span>
+              <span class="tag">Energy Systems</span>
+            </div>
+          </article>
+
+          <!-- Intel Corporation -->
+          <article class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="role-title">Graduate Intern Technical / Engineering Intern</h3>
+                <span class="organization">Intel Corporation</span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-date">Jan 2022 – Jan 2023</span>
+                <span class="timeline-location">Zapopan, Mexico</span>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              During this internship, I was part of the hardware development team, where I got the chance to work in the validation and testing of next-generation Intel platforms. I also developed an internal tool to optimize the bill of materials of several platforms, applying data analysis and algorithms. This experience allowed me to collaborate within large, diverse teams and gain practical knowledge on platform design, development processes and data analysis.
+            </p>
+            <div class="tag-cloud">
+              <span class="tag">Python</span>
+              <span class="tag">Hardware Validation & Testing</span>
+              <span class="tag">Platform Design</span>
+              <span class="tag">Data Analysis & Algorithms</span>
+              <span class="tag">BOM Optimization</span>
+            </div>
+          </article>
+
+          <!-- Interplex -->
+          <article class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="role-title">Systems Engineering Intern</h3>
+                <span class="organization">Interplex</span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-date">Jan 2021 – Jan 2022</span>
+                <span class="timeline-location">Zapopan, Mexico</span>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              As a Quality Assurance Systems Developer, I was in charge of developing and migrating three full Quality processes to digital systems, leading to passing customer audits to 100%, tracking pending tasks, optimizing management times, and automating operations with Node.js, Angular, and SQL Server.
+            </p>
+            <div class="tag-cloud">
+              <span class="tag">Node.js</span>
+              <span class="tag">Angular</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">API Development</span>
+              <span class="tag">Process Automation</span>
+            </div>
+          </article>
+
+          <!-- Freelance -->
+          <article class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="role-title">Software Developer</h3>
+                <span class="organization">Freelance</span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-date">Jun 2019 – Dec 2020</span>
+                <span class="timeline-location">Zapopan, Mexico</span>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              As a freelance developer, had the opportunity to work on multiple projects with different technologies across various sectors such as logistics, POS, and management systems, with primary focus on web and mobile development using Java, Kotlin, TypeScript, JavaScript, PHP, and SQL.
+            </p>
+            <div class="tag-cloud">
+              <span class="tag">Java</span>
+              <span class="tag">Kotlin</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">PHP</span>
+              <span class="tag">SQL</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// Independent Work</span>
+          <h2 class="section-title">Personal Projects</h2>
+          <p class="section-desc">
+            Independent hardware and software projects, educational workshops, and hackathon initiatives.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Project 1: Virtual IoT Pet -->
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-badge-row">
+                <span class="project-category">Embedded & IoT</span>
+                <span class="project-status">Final Project</span>
+              </div>
+              <h3 class="project-title">Plant Monitoring & Surveillance Gadget in a Virtual Pet</h3>
+              <p class="project-desc">
+                An embedded system integrating plant health monitoring, local surveillance, and interactive companion feedback. Built with an ESP32 microcontroller, environmental sensors, and real-time firmware.
+              </p>
+              <ul class="project-highlights">
+                <li>Soil capacitance, ambient light, and temperature/humidity sensing.</li>
+                <li>ESP32 microcontroller running FreeRTOS multi-threaded firmware.</li>
+                <li>Interactive graphical virtual pet reflecting plant state via an SPI OLED display.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <div class="tag-cloud">
+                <span class="tag">C/C++</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">FreeRTOS</span>
+                <span class="tag">MQTT</span>
+                <span class="tag">OLED</span>
+              </div>
+              <div class="project-actions">
+                <button class="project-link-btn" data-project-id="iot-pet">
+                  <span>View Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: ESP32 Retro Gaming Console -->
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-badge-row">
+                <span class="project-category">Embedded Gaming</span>
+                <span class="project-status">Conference Workshop</span>
+              </div>
+              <h3 class="project-title">Retro Videogames with ESP32</h3>
+              <p class="project-desc">
+                Delivered a hands-on workshop at a video games congress (LUDICON 2024) focused on developing interactive games using the ESP32 microcontroller, introducing participants to embedded systems and real-time programming.
+              </p>
+              <ul class="project-highlights">
+                <li>Double-buffered 2D sprite rendering engine for high-speed SPI TFT displays.</li>
+                <li>Hardware timer PWM audio synthesizer generating 8-bit chiptune sound.</li>
+                <li>Interrupt-driven GPIO controls with hardware debouncing logic.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <div class="tag-cloud">
+                <span class="tag">Embedded C++</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">SPI TFT</span>
+                <span class="tag">PWM Audio</span>
+                <span class="tag">LUDICON</span>
+              </div>
+              <div class="project-actions">
+                <button class="project-link-btn" data-project-id="esp32-retro">
+                  <span>View Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: StartupUAM2 Hackathon -->
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-badge-row">
+                <span class="project-category">Innovation & Prototyping</span>
+                <span class="project-status">Hackathon</span>
+              </div>
+              <h3 class="project-title">StartupUAM2 Entrepreneurship & Prototype</h3>
+              <p class="project-desc">
+                Collaborative startup innovation project at Universidad Autónoma de Madrid, developing rapid solution architectures and working across interdisciplinary teams.
+              </p>
+              <ul class="project-highlights">
+                <li>End-to-end startup validation process: idea validation and MVP design.</li>
+                <li>Collaborated with students from diverse academic and cultural backgrounds.</li>
+                <li>Designed product solution architecture and presented project pitching.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <div class="tag-cloud">
+                <span class="tag">System Design</span>
+                <span class="tag">Prototyping</span>
+                <span class="tag">Teamwork</span>
+                <span class="tag">UAM Madrid</span>
+              </div>
+              <div class="project-actions">
+                <button class="project-link-btn" data-project-id="startup-uam">
+                  <span>View Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section (No Proficiency Levels, Pure Mention) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// Core Competencies</span>
+          <h2 class="section-title">Technical Expertise</h2>
+          <p class="section-desc">
+            Technologies and tools applied across professional software engineering and research projects.
+          </p>
+        </div>
+
+        <div class="skills-container">
+
+          <!-- Category 1: Programming Languages -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">💻</div>
+              <h3 class="skill-cat-title">Languages</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">C / C++</span>
+              <span class="skill-chip">JavaScript / TypeScript</span>
+              <span class="skill-chip">SQL</span>
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">Kotlin</span>
+              <span class="skill-chip">Bash</span>
+              <span class="skill-chip">PHP</span>
+              <span class="skill-chip">Assembly</span>
+            </div>
+          </div>
+
+          <!-- Category 2: AI & Supercomputing (Focused & Streamlined) -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">🧠</div>
+              <h3 class="skill-cat-title">AI & HPC</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Supercomputing (CSC Roihu)</span>
+              <span class="skill-chip">Slurm Scheduler</span>
+              <span class="skill-chip">PyTorch</span>
+              <span class="skill-chip">Vector Databases</span>
+              <span class="skill-chip">Open-Source LLMs</span>
+              <span class="skill-chip">Natural Language Processing</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Software Engineering & Web -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">🌐</div>
+              <h3 class="skill-cat-title">Software Engineering</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Node.js</span>
+              <span class="skill-chip">Angular / React</span>
+              <span class="skill-chip">RESTful APIs</span>
+              <span class="skill-chip">Git & InnerSource</span>
+              <span class="skill-chip">Agile Methodologies</span>
+              <span class="skill-chip">Podman & Containers</span>
+              <span class="skill-chip">PowerBI</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Embedded & Intelligent Systems -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">⚙️</div>
+              <h3 class="skill-cat-title">Embedded & Systems</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">ESP32 & Arduino</span>
+              <span class="skill-chip">FreeRTOS</span>
+              <span class="skill-chip">Hardware Validation</span>
+              <span class="skill-chip">MQTT & Sockets</span>
+              <span class="skill-chip">SPI / I2C Buses</span>
+              <span class="skill-chip">IoT Telemetry</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Honors Section -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// Credentials & Distinctions</span>
+          <h2 class="section-title">Education & Honors</h2>
+          <p class="section-desc">
+            Academic degrees, international mobility scholarships, and technical recognitions.
+          </p>
+        </div>
+
+        <div class="edu-honors-grid">
+
+          <!-- Column 1: Education -->
+          <div class="edu-column">
+            <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;">Academic Journey</h3>
+
+            <div class="edu-card">
+              <span class="honor-badge">Current Master's Programme</span>
+              <h4 class="edu-degree">Erasmus Mundus Joint Master Degree in Engineering of Data-intensive Intelligent Software Systems (EDISS)</h4>
+              <div class="edu-institution">Åbo Akademi University · Turku, Finland</div>
+              <div class="edu-meta">Aug 2026 – Present · Full Erasmus Mundus Scholarship</div>
+              <p style="font-size: 0.92rem; color: #cbd5e1;">
+                Relevant Coursework: Data-Intensive Software Engineering, Artificial Intelligence, IoT Systems.
+              </p>
+            </div>
+
+            <div class="edu-card">
+              <span class="honor-badge" style="background: rgba(0, 245, 160, 0.15); color: var(--aurora-green); border-color: rgba(0, 245, 160, 0.3);">Ranked 1st in Class (GPA: 98.93 / 100)</span>
+              <h4 class="edu-degree">Bachelor’s Degree in Computer Engineering</h4>
+              <div class="edu-institution">Universidad de Guadalajara · Guadalajara, Mexico</div>
+              <div class="edu-meta">Sep 2020 – May 2024 · Valedictorian</div>
+              <p style="font-size: 0.92rem; color: #cbd5e1;">
+                Final Project: Plant Monitoring, Entertainment, and Local Surveillance Gadget Integrated into a Virtual Pet.
+              </p>
+            </div>
+
+            <div class="edu-card">
+              <span class="honor-badge">Academic Exchange Mobility</span>
+              <h4 class="edu-degree">Computer Engineering Exchange Program</h4>
+              <div class="edu-institution">Universidad Autónoma de Madrid (UAM) · Madrid, Spain</div>
+              <div class="edu-meta">Jan 2023 – Jul 2023 · Santander Bank Mobility Scholarship</div>
+              <p style="font-size: 0.92rem; color: #cbd5e1;">
+                Obtained <em>"Matrícula de Honor"</em>. Relevant courses: Networks II (Cloud, IoT, Protocols), Software Engineering, Informatics for Business Management.
+              </p>
+            </div>
+
+            <div class="edu-card">
+              <span class="honor-badge">Technical Foundation</span>
+              <h4 class="edu-degree">Software Development Technologist</h4>
+              <div class="edu-institution">Centro de Enseñanza Técnica Industrial (CETI) · Mexico</div>
+              <div class="edu-meta">2015 – 2019 · Graduated with Honors</div>
+              <p style="font-size: 0.92rem; color: #cbd5e1;">
+                Titulation project: POS system. 1st place in Undergraduate Programming Contest at UNIVA.
+              </p>
+            </div>
+          </div>
+
+          <!-- Column 2: Honors & Distinctions -->
+          <div class="honors-column">
+            <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;">Honors, Awards & International</h3>
+
+            <div class="honor-card">
+              <span class="honor-badge">European Commission</span>
+              <h4 class="honor-title">Erasmus Mundus Joint Master Scholarship (2026)</h4>
+              <div class="honor-org">European Commission / EDISS Consortium</div>
+              <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.4rem;">
+                Awarded full scholarship for top international students in data-intensive intelligent software systems.
+              </p>
+            </div>
+
+            <div class="honor-card">
+              <span class="honor-badge">IBM Global Recognition</span>
+              <h4 class="honor-title">IBM Technical Collaboration Achievement Program Award (2026)</h4>
+              <div class="honor-org">IBM</div>
+              <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.4rem;">
+                Recognized for impactful open-source and InnerSource contributions across the organization.
+              </p>
+            </div>
+
+            <div class="honor-card">
+              <span class="honor-badge">Top Technical Talent</span>
+              <h4 class="honor-title">IBM Tech Awardee & IBM Tech 2025</h4>
+              <div class="honor-org">IBM · San Diego, California, USA</div>
+              <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.4rem;">
+                Selected to participate in IBM Tech 2025, attended by top technical performers worldwide; recognized as IBM Tech Awardee (2025).
+              </p>
+            </div>
+
+            <div class="honor-card">
+              <span class="honor-badge">Community Leadership</span>
+              <h4 class="honor-title">IBM Open Innovation Community All-Star Award (2024)</h4>
+              <div class="honor-org">IBM</div>
+              <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.4rem;">
+                Awarded for actively engaging in the community and showing exemplary participation and technical leadership.
+              </p>
+            </div>
+
+            <div class="honor-card">
+              <span class="honor-badge">Keynote & Workshop</span>
+              <h4 class="honor-title">Workshop Instructor — "Retro Videogames with ESP32"</h4>
+              <div class="honor-org">LUDICON (2024) · Universidad de Guadalajara</div>
+              <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.4rem;">
+                Delivered hands-on workshop introducing participants to embedded systems, electronics, and real-time game programming.
+              </p>
+            </div>
+
+            <div class="honor-card">
+              <span class="honor-badge">Mobility & Competitions</span>
+              <h4 class="honor-title">UAM CEAL - Santander Scholarship & UNIVA 1st Place</h4>
+              <div class="honor-org">Universidad Autónoma de Madrid / UNIVA</div>
+              <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 0.4rem;">
+                Santander Mobility Scholarship in Madrid (2023) and 1st place in Undergraduate Programming Contest at UNIVA.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="section-tag">// Let's Connect</span>
+            <h3 class="aurora-gradient-text">Get In Touch</h3>
+            <p>
+              I am open to discussions on <strong>AI, Software Engineering, and Intelligent Systems</strong>. Whether discussing research collaborations or engineering opportunities, feel free to reach out via email or connect on LinkedIn.
+            </p>
+
+            <div class="contact-methods">
+              <!-- Academic Email -->
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="contact-item-text">
+                  <div class="contact-item-label">Academic Email (Åbo Akademi)</div>
+                  <a href="mailto:Ivan.LopezMurillo@abo.fi" class="contact-item-value">Ivan.LopezMurillo@abo.fi</a>
+                </div>
+                <button class="copy-btn copy-email-btn" data-email="Ivan.LopezMurillo@abo.fi" title="Copy academic email">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+
+              <!-- Personal Email -->
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="contact-item-text">
+                  <div class="contact-item-label">Personal Email</div>
+                  <a href="mailto:ivan.lopez.murillo99@gmail.com" class="contact-item-value">ivan.lopez.murillo99@gmail.com</a>
+                </div>
+                <button class="copy-btn copy-email-btn" data-email="ivan.lopez.murillo99@gmail.com" title="Copy personal email">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+
+              <!-- Location & Real-Time Clock -->
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="contact-item-text">
+                  <div class="contact-item-label">Location & Local Time</div>
+                  <div class="contact-item-value">Turku, Finland · <span id="turku-clock" style="color: var(--aurora-green); font-family: var(--font-mono);">--:--:--</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/ivan-lopez-murillo/" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/FFahrenheit" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <span>GitHub @FFahrenheit</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-details-box" style="display: flex; flex-direction: column; justify-content: center; gap: 1.25rem;">
+            <!-- Spoken Languages (No Flags) -->
+            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); padding: 1.5rem; border-radius: var(--radius-md);">
+              <h4 style="font-size: 1.1rem; margin-bottom: 0.6rem; color: var(--aurora-teal);">Languages</h4>
+              <p style="font-size: 0.95rem; line-height: 1.9; color: #f1f5f9;">
+                <strong>Spanish:</strong> Native<br>
+                <strong>English:</strong> Fluent (C1 certified)<br>
+                <strong>Swedish:</strong> Basic
+              </p>
+            </div>
+
+            <!-- Focus area -->
+            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); padding: 1.5rem; border-radius: var(--radius-md);">
+              <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--aurora-green);">Focus Areas</h4>
+              <p style="font-size: 0.92rem; line-height: 1.7; color: #cbd5e1;">
+                Interested in data-intensive systems, AI integrations, intelligent software solutions, and high-performance applications.
+              </p>
+              <div style="margin-top: 1.2rem;">
+                <a href="mailto:Ivan.LopezMurillo@abo.fi?subject=Collaboration%20Inquiry%20via%20Portfolio" class="btn btn-primary btn-sm" style="width: 100%;">
+                  <span>Send Direct Email</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <p>© 2026 Iván López Murillo. Crafted with HTML5 & Three.js Aurora Borealis.</p>
+        <p style="font-size: 0.78rem; color: var(--text-faint); margin-top: 0.25rem;">Deployed on GitHub Pages · Minimalist & immersive navigation</p>
+      </div>
+      <div>
+        <a href="#hero" style="color: var(--aurora-green); font-size: 0.88rem; display: flex; align-items: center; gap: 0.4rem;">
+          <span>Back to Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Details Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Close dialog">✕</button>
+      <div id="modal-dynamic-content">
+        <!-- Injected via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notice" class="toast-notice" role="alert">Copied to clipboard!</div>
+
+  <!-- Client Script -->
+  <script src="script.js"></script>
+</body>
+</html>
