@@ -1,523 +1,173 @@
-/**
- * IVÁN LÓPEZ MURILLO — PORTFOLIO CLIENT SCRIPT
- * Three.js Aurora Borealis Simulation & Interactive UI Logic
- */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.addEventListener('DOMContentLoaded', () => {
-  initAurora();
-  initNavigation();
-  initProjectModal();
-  initContactActions();
-  initTurkuTime();
-});
+  /* ---------- Aurora: WebGL shader with curtain rays, starfield & ridge ---------- */
+  const cvs = document.getElementById('aurora');
+  const gl = cvs.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  let scrollY = 0;
+  const mouse = { x: .5, y: .5, tx: .5, ty: .5 };
+  // Each section retunes the sky: [edge colour, crown colour, accent]
+  const palettes = {
+    top: ['#3dffa0', '#7a4dff', '#2fd0ff'], about: ['#3dffa0', '#2fa8ff', '#5affd8'],
+    experience: ['#2fe0ff', '#6a5bff', '#3dffa0'], research: ['#b06bff', '#ff4f9a', '#4fd0ff'],
+    projects: ['#5dff8a', '#ffb347', '#2fd0ff'], skills: ['#2fe0ff', '#3dffa0', '#8b6bff'],
+    education: ['#8b6bff', '#2fa8ff', '#3dffa0'], honors: ['#ff5fa8', '#8b4dff', '#ffd25f'],
+    contact: ['#3dffa0', '#9b4dff', '#ff5fa8']
+  };
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  let cur = palettes.top.map(hex), target = cur.map(c => c.slice());
 
-/* ===================================================================
-   THREE.JS AURORA BOREALIS ENGINE
-   Full-height immersive 3D waving ribbons with custom GLSL shaders
-   =================================================================== */
-
-let auroraRunning = true;
-
-function initAurora() {
-  const canvas = document.getElementById('aurora-canvas');
-  if (!canvas || typeof THREE === 'undefined') {
-    console.warn('Three.js not loaded or canvas not found.');
-    return;
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;
+uniform vec2 R;uniform float T,S;uniform vec2 M;uniform vec3 C0,C1,C2;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+vec3 curtain(vec2 uv,float base,float sp,float sc,vec3 ca,vec3 cb,float seed){
+ float x=uv.x*sc+seed;
+ float w=fbm(vec2(x*.6+T*sp,seed+T*.03));
+ float line=base+(w-.5)*.55+sin(x*1.3+T*sp*2.)*.05;
+ float d=uv.y-line;
+ float rays=pow(fbm(vec2(x*9.+w*4.,T*.25+seed)),2.2)*1.9+.12;
+ float fold=.6+.4*sin(x*3.+w*6.+T*.4);
+ float up=exp(-max(d,0.)*mix(2.2,6.,rays))*smoothstep(-.03,.0,d);
+ float body=up*rays*fold;
+ float edge=exp(-abs(d)*38.)*.9*fold;
+ vec3 col=mix(ca,cb,smoothstep(.0,.45,d));
+ return col*(body+edge*ca.g*.6)+ca*edge*.35;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y);
+ p.x+=(M.x-.5)*.25;float sh=min(S,2.)*.05;
+ vec3 sky=mix(vec3(.008,.012,.03),vec3(.02,.03,.07),uv.y);
+ vec2 sg=floor(gl_FragCoord.xy/2.);float st=h(sg);
+ float tw=.5+.5*sin(T*2.+st*80.);sky+=step(.9985,st)*tw*vec3(.8,.9,1.)*smoothstep(.15,.6,uv.y);
+ vec3 a=vec3(0.);
+ a+=curtain(p,.55+sh+(M.y-.5)*.06,.06,1.,C0,C1,0.);
+ a+=curtain(p,.68+sh,.045,1.6,C2,C1,7.3)*.7;
+ a+=curtain(p,.44+sh,.08,.7,C0,C2,13.1)*.45;
+ a*=smoothstep(.0,.35,uv.y);
+ vec3 col=sky+a*.85;
+ // haze glow near horizon
+ col+=C0*.06*exp(-uv.y*6.);
+ // mountain ridge silhouette
+ float rx=uv.x*asp*2.5;
+ float ridge=.08+fbm(vec2(rx,1.))*.12+fbm(vec2(rx*4.,3.))*.03-sh*.4;
+ float m=smoothstep(ridge+.002,ridge-.002,uv.y);
+ col=mix(col,vec3(.01,.014,.03)+C0*.015,m);
+ col=1.-exp(-col*1.6);
+ col+=(h(gl_FragCoord.xy+T)-.5)*.015;
+ gl_FragColor=vec4(col,1.);}`;
+    const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = k => gl.getUniformLocation(pr, k);
+    const u = { R: U('R'), T: U('T'), S: U('S'), M: U('M'), C0: U('C0'), C1: U('C1'), C2: U('C2') };
+    const scale = .6; // render below native res; the soft look hides it and saves GPU
+    const resize = () => { cvs.width = innerWidth * scale; cvs.height = innerHeight * scale; gl.viewport(0, 0, cvs.width, cvs.height); };
+    resize(); addEventListener('resize', resize);
+    let sSmooth = 0;
+    const frame = now => {
+      mouse.x += (mouse.tx - mouse.x) * .03; mouse.y += (mouse.ty - mouse.y) * .03;
+      for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) cur[i][k] += (target[i][k] - cur[i][k]) * .025;
+      sSmooth += (Math.min(scrollY / innerHeight, 4) - sSmooth) * .06;
+      gl.uniform2f(u.R, cvs.width, cvs.height); gl.uniform1f(u.T, reduce ? 20 : now / 1000);
+      gl.uniform1f(u.S, sSmooth); gl.uniform2f(u.M, mouse.x, mouse.y);
+      gl.uniform3fv(u.C0, cur[0]); gl.uniform3fv(u.C1, cur[1]); gl.uniform3fv(u.C2, cur[2]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   }
+  addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth; mouse.ty = 1 - e.clientY / innerHeight; });
 
-  // Scene & Camera
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.set(0, 0, 55);
+  /* ---------- Dynamic navigation ---------- */
+  const dock = document.getElementById('dock');
+  const links = [...document.querySelectorAll('#dockLinks a')];
+  const pill = document.getElementById('dockPill');
+  const currentLabel = document.getElementById('dockCurrent');
+  const progress = document.getElementById('progress');
+  const rail = document.getElementById('rail');
+  const sections = ['top', ...links.map(a => a.hash.slice(1))].map(id => document.getElementById(id));
+  const accent = { about: '#3dffb5', experience: '#2fc7ff', research: '#9b6bff', projects: '#ffd25f', skills: '#2fc7ff', education: '#9b6bff', honors: '#ff5fa8', contact: '#3dffb5' };
 
-  // WebGL Renderer
-  const renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
-    alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance'
+  sections.slice(1).forEach(s => {
+    const b = document.createElement('button');
+    b.innerHTML = `<span>${s.id}</span>`; b.dataset.id = s.id;
+    b.onclick = () => s.scrollIntoView({ behavior: 'smooth' });
+    rail.appendChild(b);
   });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  const railBtns = [...rail.children];
 
-  // Ambient Starfield spanning full screen
-  const starCount = 750;
-  const starGeometry = new THREE.BufferGeometry();
-  const starPositions = new Float32Array(starCount * 3);
-  const starScales = new Float32Array(starCount);
-
-  for (let i = 0; i < starCount; i++) {
-    starPositions[i * 3] = (Math.random() - 0.5) * 400;
-    starPositions[i * 3 + 1] = (Math.random() - 0.5) * 220;
-    starPositions[i * 3 + 2] = -40 - Math.random() * 220;
-    starScales[i] = Math.random() * 1.6 + 0.6;
+  const movePill = a => {
+    if (!a) { pill.style.opacity = 0; return; }
+    pill.style.opacity = 1; pill.style.left = a.offsetLeft + 'px'; pill.style.width = a.offsetWidth + 'px';
+  };
+  let active = null;
+  const activeLink = () => links.find(l => l.hash === '#' + active);
+  function setActive(id) {
+    if (id === active) return; active = id;
+    const a = activeLink();
+    links.forEach(l => l.classList.toggle('active', l === a));
+    railBtns.forEach(b => b.classList.toggle('active', b.dataset.id === id));
+    document.documentElement.style.setProperty('--pill', accent[id] || '#3dffb5');
+    movePill(a);
+    currentLabel.textContent = a ? a.textContent : 'Home';
+    target = (palettes[id] || palettes.top).map(hex);
   }
+  links.forEach(l => l.addEventListener('mouseenter', () => movePill(l)));
+  document.getElementById('dockLinks').addEventListener('mouseleave', () => movePill(activeLink()));
 
-  starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-  starGeometry.setAttribute('scale', new THREE.BufferAttribute(starScales, 1));
-
-  const starMaterial = new THREE.PointsMaterial({
-    color: 0xe0f2fe,
-    size: 1.3,
-    transparent: true,
-    opacity: 0.75,
-    blending: THREE.AdditiveBlending
-  });
-
-  const starField = new THREE.Points(starGeometry, starMaterial);
-  scene.add(starField);
-
-  // Aurora Shaders
-  const vertexShader = `
-    uniform float uTime;
-    uniform float uSpeed;
-    uniform float uWaveFreq;
-    uniform float uWaveAmp;
-    varying vec2 vUv;
-    varying vec3 vPos;
-
-    void main() {
-      vUv = uv;
-      vec3 pos = position;
-
-      // Compound organic undulation
-      float w1 = sin(pos.x * uWaveFreq + uTime * uSpeed) * uWaveAmp;
-      float w2 = cos(pos.x * (uWaveFreq * 1.7) - uTime * (uSpeed * 0.7)) * (uWaveAmp * 0.55);
-      float w3 = sin((pos.x + pos.y) * 0.025 + uTime * (uSpeed * 0.45)) * (uWaveAmp * 0.6);
-
-      pos.z += w1 + w2 + w3;
-      pos.y += sin(pos.x * 0.02 + uTime * 0.22) * 4.0;
-
-      vPos = pos;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-    }
-  `;
-
-  const fragmentShader = `
-    uniform float uTime;
-    uniform vec3 uColorBottom;
-    uniform vec3 uColorMid;
-    uniform vec3 uColorTop;
-    uniform float uIntensity;
-    varying vec2 vUv;
-    varying vec3 vPos;
-
-    // Pseudo-random noise
-    float hash(vec2 p) {
-      return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
-    }
-
-    float noise(vec2 p) {
-      vec2 i = floor(p);
-      vec2 f = fract(p);
-      f = f * f * (3.0 - 2.0 * f);
-      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-                 mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-    }
-
-    void main() {
-      // Shimmer rays across height
-      float n = noise(vec2(vUv.x * 22.0 + uTime * 0.1, vUv.y * 3.0));
-      float striation = pow(n, 1.3);
-
-      // Color mixing gradient
-      vec3 col = mix(uColorBottom, uColorMid, smoothstep(0.0, 0.5, vUv.y));
-      col = mix(col, uColorTop, smoothstep(0.45, 0.95, vUv.y));
-
-      // Vertical attenuation spanning full height
-      float verticalEnvelope = sin(vUv.y * 3.14159265);
-      float bottomFade = smoothstep(0.0, 0.08, vUv.y);
-      float topFade = 1.0 - smoothstep(0.85, 1.0, vUv.y);
-      float sideFade = sin(vUv.x * 3.14159265);
-
-      float alpha = verticalEnvelope * bottomFade * topFade * sideFade * (0.4 + 0.6 * striation) * uIntensity;
-
-      gl_FragColor = vec4(col, alpha);
-    }
-  `;
-
-  // Cascading Aurora Curtains sized to cover full viewport height & depth
-  const auroraLayers = [
-    {
-      width: 200,
-      height: 95,
-      z: -20,
-      y: 2,
-      rotationY: 0.08,
-      speed: 0.32,
-      waveFreq: 0.032,
-      waveAmp: 8.5,
-      intensity: 0.85,
-      bottom: new THREE.Color(0x00f5a0), // Emerald Green
-      mid: new THREE.Color(0x00d9f5),    // Teal
-      top: new THREE.Color(0xa855f7)     // Violet
-    },
-    {
-      width: 220,
-      height: 105,
-      z: -45,
-      y: 6,
-      rotationY: -0.12,
-      speed: 0.26,
-      waveFreq: 0.024,
-      waveAmp: 10.0,
-      intensity: 0.75,
-      bottom: new THREE.Color(0x05f0c4), // Turquoise
-      mid: new THREE.Color(0x3b82f6),    // Ethereal Blue
-      top: new THREE.Color(0x9333ea)     // Royal Purple
-    },
-    {
-      width: 250,
-      height: 115,
-      z: -75,
-      y: 8,
-      rotationY: 0.06,
-      speed: 0.2,
-      waveFreq: 0.018,
-      waveAmp: 12.0,
-      intensity: 0.65,
-      bottom: new THREE.Color(0x10b981), // Mint
-      mid: new THREE.Color(0x06b6d4),    // Cyan
-      top: new THREE.Color(0xc084fc)     // Lavender
-    }
-  ];
-
-  const auroraMeshes = [];
-
-  auroraLayers.forEach(cfg => {
-    const geom = new THREE.PlaneGeometry(cfg.width, cfg.height, 120, 36);
-    const mat = new THREE.ShaderMaterial({
-      vertexShader: vertexShader,
-      fragmentShader: fragmentShader,
-      uniforms: {
-        uTime: { value: 0 },
-        uSpeed: { value: cfg.speed },
-        uWaveFreq: { value: cfg.waveFreq },
-        uWaveAmp: { value: cfg.waveAmp },
-        uIntensity: { value: cfg.intensity },
-        uColorBottom: { value: cfg.bottom },
-        uColorMid: { value: cfg.mid },
-        uColorTop: { value: cfg.top }
-      },
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.DoubleSide
-    });
-
-    const mesh = new THREE.Mesh(geom, mat);
-    mesh.position.set(0, cfg.y, cfg.z);
-    mesh.rotation.y = cfg.rotationY;
-    scene.add(mesh);
-    auroraMeshes.push(mesh);
-  });
-
-  // Mouse Parallax & Scroll Coupling
-  let mouseX = 0;
-  let mouseY = 0;
-  let targetCamX = 0;
-  let targetCamY = 0;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-
-  let scrollY = window.scrollY;
-  window.addEventListener('scroll', () => {
+  function onScroll() {
     scrollY = window.scrollY;
-  }, { passive: true });
-
-  // Render Loop
-  const clock = new THREE.Clock();
-
-  function animate() {
-    if (!auroraRunning) return;
-    requestAnimationFrame(animate);
-
-    const elapsed = clock.getElapsedTime();
-
-    // Update Aurora uniforms
-    auroraMeshes.forEach(mesh => {
-      mesh.material.uniforms.uTime.value = elapsed;
-    });
-
-    // Subtle star twinkling
-    starMaterial.opacity = 0.55 + Math.sin(elapsed * 1.5) * 0.15;
-
-    // Smooth camera motion across full page scroll
-    const scrollFactor = Math.min(scrollY / 1400, 1.8);
-    targetCamX = mouseX * 4;
-    targetCamY = -mouseY * 2.5 - scrollFactor * 3.5;
-
-    camera.position.x += (targetCamX - camera.position.x) * 0.04;
-    camera.position.y += (targetCamY - camera.position.y) * 0.04;
-    camera.lookAt(0, -scrollFactor * 1.5, -35);
-
-    renderer.render(scene, camera);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    dock.classList.toggle('scrolled', scrollY > 40);
+    let id = 'top';
+    for (const s of sections) if (s.getBoundingClientRect().top < innerHeight * .4) id = s.id;
+    if (scrollY >= max - 4) id = 'contact';
+    setActive(id);
   }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => movePill(activeLink()));
+  onScroll();
 
-  animate();
+  // Mobile full-screen menu
+  const menu = document.getElementById('dockMenu'), sheet = document.getElementById('sheet');
+  [...sheet.children].forEach((a, i) => a.style.setProperty('--i', i));
+  const toggle = open => {
+    sheet.classList.toggle('open', open); menu.setAttribute('aria-expanded', open);
+    sheet.setAttribute('aria-hidden', !open); document.body.style.overflow = open ? 'hidden' : '';
+  };
+  menu.onclick = () => toggle(!sheet.classList.contains('open'));
+  sheet.querySelectorAll('a').forEach(a => a.onclick = () => toggle(false));
+  addEventListener('keydown', e => e.key === 'Escape' && toggle(false));
 
-  // Resize Handler
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+  /* ---------- Glass spotlight + subtle tilt ---------- */
+  document.querySelectorAll('.glass').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px');
+      if (el.hasAttribute('data-tilt') && !reduce)
+        el.style.transform = `perspective(900px) rotateX(${(y / r.height - .5) * -4}deg) rotateY(${(x / r.width - .5) * 4}deg)`;
+    });
+    el.addEventListener('pointerleave', () => el.style.transform = '');
   });
 
-  // Tab Visibility optimization
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      auroraRunning = false;
-    } else {
-      auroraRunning = true;
-      clock.start();
-      animate();
-    }
-  });
-
-  // Toggle button in UI
-  const toggleBtn = document.getElementById('aurora-toggle');
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      auroraRunning = !auroraRunning;
-      if (auroraRunning) {
-        canvas.style.display = 'block';
-        clock.start();
-        animate();
-        toggleBtn.innerHTML = `
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/></svg>
-          Aurora: On
-        `;
-      } else {
-        canvas.style.display = 'none';
-        toggleBtn.innerHTML = `
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-          Aurora: Off
-        `;
-      }
-    });
-  }
-}
-
-/* ===================================================================
-   NAVIGATION & SCROLLSPY
-   =================================================================== */
-
-function initNavigation() {
-  const menuToggle = document.getElementById('menu-toggle');
-  const navLinks = document.getElementById('nav-links');
-  const navItems = document.querySelectorAll('.nav-link');
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      const isOpen = navLinks.classList.contains('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-    });
-
-    // Close menu when clicking link
-    navItems.forEach(item => {
-      item.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-      });
-    });
-  }
-
-  // Scrollspy
-  const sections = document.querySelectorAll('section[id]');
-  window.addEventListener('scroll', () => {
-    const scrollPos = window.scrollY + 120;
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-      if (scrollPos >= top && scrollPos < top + height) {
-        navItems.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }, { passive: true });
-}
-
-/* ===================================================================
-   INTERACTIVE PROJECT DETAILS MODAL
-   =================================================================== */
-
-const projectDetailsData = {
-  'iot-pet': {
-    title: 'Intelligent Virtual IoT Pet & Plant Monitoring Gadget',
-    subtitle: 'Final Degree Project | Universidad de Guadalajara',
-    description: `Plant Monitoring, Entertainment, and Local Surveillance Gadget Integrated into a Virtual Pet. An embedded companion system designed to merge environmental monitoring with interactive companion feedback. Built with an ESP32 microcontroller, capacitive soil moisture detection, ambient illumination sensors, and wireless telemetry to safeguard plant health while providing interactive entertainment.`,
-    sections: [
-      {
-        heading: 'Key Capabilities & Technical Design',
-        bullets: [
-          'Engineered custom firmware in C/C++ leveraging FreeRTOS tasks to concurrently handle analog sensor readings, wireless communication, and OLED display rendering without frame latency.',
-          'Integrated soil capacitance probes, ambient light, and temperature/humidity sensors to continuously track plant environmental conditions.',
-          'Implemented local surveillance telemetry and lightweight MQTT messaging to communicate plant wellness data to external dashboards.',
-          'Designed an emotive virtual pet avatar reflecting plant health states via an SPI OLED display and acoustic status cues.'
-        ]
-      },
-      {
-        heading: 'Technologies Used',
-        bullets: ['C/C++', 'ESP32', 'FreeRTOS', 'MQTT', 'OLED Displays', 'Embedded Sensors', 'Hardware-Software Integration']
-      }
-    ]
-  },
-  'esp32-retro': {
-    title: 'Retro Videogames with ESP32 Console & Engine',
-    subtitle: 'Workshop Instructor Project | LUDICON 2024 Conference',
-    description: `Delivered a hands-on workshop at a video games congress focused on developing interactive games using the ESP32 microcontroller. The session introduced participants to embedded systems, basic electronics, and real-time programming concepts applied to game development.`,
-    sections: [
-      {
-        heading: 'Workshop Scope & Engineering Highlights',
-        bullets: [
-          'Developed a lightweight 2D sprite rendering engine with frame-buffer double buffering over high-speed SPI TFT displays.',
-          'Implemented hardware timer interrupts generating 8-bit pulse-width-modulated (PWM) chiptune audio waveforms.',
-          'Constructed responsive multi-button GPIO interrupt handling with hardware debouncing.',
-          'Demonstrated the ability to bridge software development with hardware-based interactive systems through hands-on technical instruction.'
-        ]
-      },
-      {
-        heading: 'Technologies Used',
-        bullets: ['Embedded C/C++', 'ESP32 Microcontrollers', 'SPI Bus Protocol', 'PWM Audio Synthesis', 'Interrupt Handlers', 'Technical Instruction']
-      }
-    ]
-  },
-  'startup-uam': {
-    title: 'StartupUAM2 Entrepreneurship & Innovation Project',
-    subtitle: 'Universidad Autónoma de Madrid | Madrid, Spain',
-    description: `Participated in a university hackathon focused on entrepreneurship and startup development, collaborating with students from diverse academic and professional backgrounds.`,
-    sections: [
-      {
-        heading: 'Highlights & Interdisciplinary Collaboration',
-        bullets: [
-          'Participated in the end-to-end startup creation process in Spain: idea validation, interdisciplinary team formation, and rapid MVP design.',
-          'Developed solution architecture and delivered final project pitch to an evaluation panel.',
-          'Strengthened interdisciplinary teamwork, rapid prototyping, and innovation skills in an international setting.'
-        ]
-      },
-      {
-        heading: 'Technologies & Focus Areas',
-        bullets: ['System Design', 'Rapid Prototyping', 'Interdisciplinary Teamwork', 'Product Pitching']
-      }
-    ]
-  }
-};
-
-function initProjectModal() {
-  const modalBackdrop = document.getElementById('project-modal');
-  const modalCloseBtn = document.getElementById('modal-close-btn');
-  const modalContent = document.getElementById('modal-dynamic-content');
-
-  if (!modalBackdrop || !modalCloseBtn || !modalContent) return;
-
-  function closeModal() {
-    modalBackdrop.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  modalCloseBtn.addEventListener('click', closeModal);
-  modalBackdrop.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop) closeModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalBackdrop.classList.contains('active')) {
-      closeModal();
-    }
-  });
-
-  // Bind all "View Details" buttons
-  const detailButtons = document.querySelectorAll('[data-project-id]');
-  detailButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const projId = btn.dataset.projectId;
-      const data = projectDetailsData[projId];
-      if (!data) return;
-
-      let sectionsHtml = '';
-      data.sections.forEach(sec => {
-        sectionsHtml += `<h4 class="modal-section-title">${sec.heading}</h4><ul class="modal-bullets">`;
-        sec.bullets.forEach(b => {
-          sectionsHtml += `<li>${b}</li>`;
-        });
-        sectionsHtml += `</ul>`;
-      });
-
-      modalContent.innerHTML = `
-        <h3 class="modal-title">${data.title}</h3>
-        <p class="modal-subtitle">${data.subtitle}</p>
-        <p class="modal-body">${data.description}</p>
-        ${sectionsHtml}
-      `;
-
-      modalBackdrop.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-}
-
-/* ===================================================================
-   CONTACT ACTIONS & TOAST NOTIFICATION
-   =================================================================== */
-
-function initContactActions() {
-  const toast = document.getElementById('toast-notice');
-
-  function showToast(message) {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('show');
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 3000);
-  }
-
-  const copyButtons = document.querySelectorAll('.copy-email-btn');
-  copyButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const email = btn.dataset.email || 'Ivan.LopezMurillo@abo.fi';
-      navigator.clipboard.writeText(email).then(() => {
-        showToast(`Copied ${email} to clipboard!`);
-      }).catch(() => {
-        showToast('Email: ' + email);
-      });
-    });
-  });
-}
-
-/* ===================================================================
-   TURKU, FINLAND REAL-TIME CLOCK
-   =================================================================== */
-
-function initTurkuTime() {
-  const clockEl = document.getElementById('turku-clock');
-  if (!clockEl) return;
-
-  function updateClock() {
-    try {
-      const now = new Date();
-      const options = {
-        timeZone: 'Europe/Helsinki',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      };
-      const formatter = new Intl.DateTimeFormat('en-GB', options);
-      clockEl.textContent = `${formatter.format(now)} (UTC+2)`;
-    } catch (e) {
-      clockEl.textContent = 'Turku, Finland';
-    }
-  }
-
-  updateClock();
-  setInterval(updateClock, 1000);
-}
+  /* ---------- Clock & year ---------- */
+  const clock = document.getElementById('clock');
+  const tick = () => clock.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Helsinki', hour: '2-digit', minute: '2-digit' }).format(new Date());
+  tick(); setInterval(tick, 15000);
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
